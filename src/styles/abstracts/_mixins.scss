@@ -1,0 +1,17 @@
+@use "sass:map";
+
+$breakpoints: (
+  sm: 600px,
+);
+
+@mixin breakpoint-down($size) {
+  @media (max-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+@mixin hover-supported {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
